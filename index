@@ -69,4 +69,40 @@ export const QueryInterface: React.FC<Props> = (props) => {
       </div>
 
       <textarea
-        className="w-full min-h-[140px] border rounded-
+        className="w-full min-h-[140px] border rounded-lg p-4 mb-3 outline-none"
+        placeholder="e.g., Japan corporate donors in global health (2026–2028)"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
+
+      <div className="flex items-center gap-3">
+        <button
+          onClick={handleAsk}
+          disabled={disabled}
+          className={`px-5 py-2 rounded-lg text-white ${disabled ? "bg-gray-400" : "bg-black/80 hover:opacity-90"}`}
+        >
+          {loading ? "Thinking…" : "Get insights"}
+        </button>
+        {!WEBHOOK_URL && (
+          <span className="text-xs text-red-500">
+            Define VITE_MAKE_WEBHOOK_URL in .env
+          </span>
+        )}
+      </div>
+
+      {error && (
+        <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded text-sm text-red-700">
+          {error}
+        </div>
+      )}
+
+      {result && (
+        <pre className="mt-6 whitespace-pre-wrap bg-gray-50 border rounded-lg p-4 text-sm">
+          {result}
+        </pre>
+      )}
+    </div>
+  );
+};
+
+export default QueryInterface;
